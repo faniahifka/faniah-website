@@ -934,7 +934,9 @@ Experience & Projects
 
                 <div class="contact-form">
 
-                    <form action="forms/contact.php" method="post" class="php-email-form">
+                    <form action="https://api.web3forms.com/submit" method="POST" class="web3forms-form">
+
+                        <input type="hidden" name="access_key" value="e3969737-95de-4231-8825-41447dc712ae">
 
                         <div class="row">
 
@@ -972,6 +974,8 @@ Experience & Projects
 
                             <input type="text"
 
+                                name="subject"
+
                                 class="form-control"
 
                                 placeholder="Subject"
@@ -982,7 +986,9 @@ Experience & Projects
 
                         <div class="mt-3">
 
-                            <textarea class="form-control"
+                            <textarea name="message"
+
+                                class="form-control"
 
                                 rows="6"
 
