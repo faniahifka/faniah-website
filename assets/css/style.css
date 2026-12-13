@@ -2144,3 +2144,272 @@ color:white;
 transform:translateY(-5px);
 
 }
+
+
+/*--------------------------------------------------------------
+# Modern UI & Interactive Animations Upgrade
+--------------------------------------------------------------*/
+
+:root {
+  --ui-primary: #0563bb;
+  --ui-primary-light: #38bdf8;
+  --ui-surface: #ffffff;
+  --ui-border: rgba(5, 99, 187, 0.12);
+  --ui-shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --ui-shadow-md: 0 12px 32px rgba(5, 99, 187, 0.12);
+  --ui-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scroll Progress Bar */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--ui-primary), var(--ui-primary-light));
+  z-index: 99999;
+  transition: width 0.1s linear;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+}
+
+/* Section Title Polish */
+.section-title h2 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 14px;
+}
+
+.section-title h2::after {
+  transition: width 0.45s var(--ui-ease);
+}
+
+.section-title:hover h2::after {
+  width: 64px;
+}
+
+/* Sidebar Navigation Polish */
+.nav-menu a,
+.nav-menu a:focus {
+  transition: all 0.32s var(--ui-ease);
+  box-shadow: var(--ui-shadow-sm);
+}
+
+.nav-menu a:hover,
+.nav-menu .active,
+.nav-menu .active:focus {
+  transform: translateX(4px);
+  box-shadow: 0 8px 20px rgba(5, 99, 187, 0.25);
+}
+
+/* Hero Section Interactive Polish */
+#hero .social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--ui-shadow-sm);
+  margin-right: 12px;
+  transition: transform 0.3s var(--ui-ease), background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#hero .social-links a:hover {
+  transform: translateY(-4px) scale(1.08);
+  background: var(--ui-primary);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(5, 99, 187, 0.3);
+}
+
+/* About Profile Card & Info Cards */
+.profile-card {
+  position: relative;
+  display: inline-block;
+  border-radius: 20px;
+  transition: transform 0.4s var(--ui-ease);
+  will-change: transform;
+}
+
+.profile-img {
+  border-radius: 20px;
+  box-shadow: var(--ui-shadow-md);
+  transition: transform 0.45s var(--ui-ease), box-shadow 0.45s var(--ui-ease);
+}
+
+.profile-card:hover .profile-img {
+  box-shadow: 0 20px 44px rgba(5, 99, 187, 0.2);
+}
+
+.info-card {
+  border-radius: 14px;
+  border: 1px solid var(--ui-border);
+  box-shadow: var(--ui-shadow-sm);
+  transition: transform 0.35s var(--ui-ease), box-shadow 0.35s var(--ui-ease), border-color 0.35s ease;
+}
+
+.info-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--ui-shadow-md);
+  border-color: rgba(5, 99, 187, 0.3);
+}
+
+.info-card i {
+  transition: transform 0.35s var(--ui-ease), color 0.3s ease;
+}
+
+.info-card:hover i {
+  transform: scale(1.15) rotate(-4deg);
+}
+
+/* Facts / Counters */
+.facts .count-box {
+  border-radius: 16px;
+  border: 1px solid var(--ui-border);
+  box-shadow: var(--ui-shadow-sm);
+  transition: transform 0.35s var(--ui-ease), box-shadow 0.35s var(--ui-ease);
+}
+
+.facts .count-box:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--ui-shadow-md);
+}
+
+.facts .count-box i {
+  transition: transform 0.35s var(--ui-ease);
+}
+
+.facts .count-box:hover i {
+  transform: scale(1.12);
+}
+
+/* Resume Timeline Interactive Polish */
+.resume .resume-item {
+  border-radius: 0 12px 12px 0;
+  padding-top: 8px;
+  padding-bottom: 16px;
+  padding-right: 16px;
+  transition: background-color 0.3s ease, transform 0.3s var(--ui-ease), box-shadow 0.3s ease;
+}
+
+.resume .resume-item:hover {
+  background-color: rgba(5, 99, 187, 0.03);
+  transform: translateX(4px);
+}
+
+.resume .resume-item::before {
+  transition: transform 0.3s var(--ui-ease), background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.resume .resume-item:hover::before {
+  transform: scale(1.25);
+  background: var(--ui-primary);
+  box-shadow: 0 0 0 4px rgba(5, 99, 187, 0.18);
+}
+
+/* Portfolio Filters & Cards */
+.portfolio #portfolio-flters li {
+  border-radius: 999px;
+  padding: 8px 18px;
+  margin: 0 4px 8px;
+  transition: all 0.3s var(--ui-ease);
+}
+
+.portfolio #portfolio-flters li:hover,
+.portfolio #portfolio-flters li.filter-active {
+  background: var(--ui-primary);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(5, 99, 187, 0.25);
+  transform: translateY(-2px);
+}
+
+.portfolio .portfolio-wrap {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--ui-shadow-sm);
+  transition: transform 0.4s var(--ui-ease), box-shadow 0.4s var(--ui-ease);
+  will-change: transform;
+}
+
+.portfolio .portfolio-wrap:hover {
+  box-shadow: var(--ui-shadow-md);
+}
+
+.portfolio .portfolio-wrap img {
+  transition: transform 0.55s var(--ui-ease);
+}
+
+.portfolio .portfolio-wrap:hover img {
+  transform: scale(1.06);
+}
+
+.portfolio .portfolio-wrap .portfolio-info {
+  backdrop-filter: blur(6px);
+  transition: opacity 0.35s ease, transform 0.35s var(--ui-ease);
+}
+
+/* Contact Form & Info Polish */
+.contact .info,
+.contact .php-email-form {
+  border-radius: 16px;
+  box-shadow: var(--ui-shadow-sm);
+  border: 1px solid var(--ui-border);
+  transition: box-shadow 0.35s var(--ui-ease);
+}
+
+.contact .info:hover,
+.contact .php-email-form:hover {
+  box-shadow: var(--ui-shadow-md);
+}
+
+.contact .php-email-form input,
+.contact .php-email-form textarea {
+  border-radius: 10px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact .php-email-form input:focus,
+.contact .php-email-form textarea:focus {
+  border-color: var(--ui-primary);
+  box-shadow: 0 0 0 4px rgba(5, 99, 187, 0.12);
+}
+
+.contact .php-email-form button[type="submit"] {
+  border-radius: 999px;
+  padding: 12px 34px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s var(--ui-ease), box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.contact .php-email-form button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(5, 99, 187, 0.3);
+}
+
+/* Back to Top Button */
+.back-to-top {
+  transition: all 0.35s var(--ui-ease);
+  box-shadow: 0 6px 18px rgba(5, 99, 187, 0.28);
+}
+
+.back-to-top:hover {
+  transform: translateY(-4px) scale(1.06);
+  box-shadow: 0 10px 24px rgba(5, 99, 187, 0.38);
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

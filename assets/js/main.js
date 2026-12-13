@@ -268,4 +268,40 @@
    */
   new PureCounter();
 
+  /**
+   * Scroll progress indicator
+   */
+  const scrollProgress = select('#scroll-progress');
+  if (scrollProgress) {
+    const updateScrollProgress = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      scrollProgress.style.width = `${progress}%`;
+    };
+    window.addEventListener('load', updateScrollProgress);
+    onscroll(document, updateScrollProgress);
+  }
+
+  /**
+   * Subtle 3D tilt effect on interactive cards
+   */
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReducedMotion) {
+    const tiltCards = select('.profile-card, .portfolio-wrap', true);
+    tiltCards.forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        const rotateX = (-y * 6).toFixed(2);
+        const rotateY = (x * 6).toFixed(2);
+        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+
 })()
